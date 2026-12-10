@@ -29,9 +29,9 @@ const SHOW_TIER_TITLE_GLOW = false;
 const MotionImage = motion.create(Image);
 
 const PHOTO_SRC = {
-  studia3: ASSETS.studia3,
-  studia6: ASSETS.studia6,
-  studia7: ASSETS.studia7,
+  atmos4: ASSETS.atmos4,
+  atmos5: ASSETS.atmos5,
+  atmos7: ASSETS.atmos7,
 } as const;
 
 const tiers = COWORKING.tiers;
@@ -348,6 +348,9 @@ function CoworkingDesktop({
         animate={tariffsShown || reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: "1.125rem" }}
         transition={{ duration: reduced ? 0 : 0.7, ease }}
       >
+        <h3 className="mt-12 text-center font-serif text-[clamp(1.875rem,6.4vw,2.25rem)] font-semibold leading-[1.18] tracking-tight text-white lg:mt-[4.5rem] lg:text-[2.35rem]">
+          Тарифы
+        </h3>
         <TierBoard reduced={reduced} isLg={isLg} />
       </motion.div>
 
@@ -726,7 +729,7 @@ function TierBoard({ reduced, isLg }: { reduced: boolean; isLg: boolean }) {
   }, []);
 
   return (
-    <div className="cowork-tariffs relative mt-12 flex flex-col gap-8 [overflow-anchor:none] lg:mt-24 lg:grid lg:grid-cols-12 lg:gap-8">
+    <div className="cowork-tariffs relative mt-6 flex flex-col gap-8 [overflow-anchor:none] lg:mt-8 lg:grid lg:grid-cols-12 lg:gap-8">
       <div
         aria-hidden
         className="pointer-events-none absolute -z-10 hidden bg-[radial-gradient(closest-side,rgba(242,27,131,0.16),transparent)] lg:block lg:-inset-[7.5rem]"

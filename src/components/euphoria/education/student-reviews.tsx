@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { STUDENT_REVIEWS } from "@/constants/content";
@@ -14,14 +15,55 @@ export function StudentReviews() {
   const reviews = STUDENT_REVIEWS.reviews;
   const total = reviews.length;
   const [index, setIndex] = useState(0);
+  const [overflows, setOverflows] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const quoteRef = useRef<HTMLQuoteElement>(null);
+  const readMoreRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const review = reviews[index];
 
   const go = useCallback(
     (next: number) => {
+      setDialogOpen(false);
       setIndex(((next % total) + total) % total);
     },
     [total]
   );
+
+  useLayoutEffect(() => {
+    const quote = quoteRef.current;
+    if (!quote) return;
+
+    const measure = () => {
+      setOverflows(quote.scrollHeight > quote.clientHeight + 1);
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(quote);
+    document.fonts?.ready.then(() => {
+      if (quote.isConnected) measure();
+    });
+    return () => observer.disconnect();
+  }, [index]);
+
+  useEffect(() => {
+    if (!dialogOpen) return;
+    const readMore = readMoreRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setDialogOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKey);
+      readMore?.focus();
+    };
+  }, [dialogOpen]);
 
   return (
     <div id={STUDENT_REVIEWS.id} className="scroll-mt-20 mx-auto mt-24 max-w-5xl text-center lg:mt-36">
@@ -56,9 +98,26 @@ export function StudentReviews() {
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: "-1rem" }}
             transition={{ duration: reduced ? 0 : 0.45, ease }}
           >
-            <blockquote className="relative font-serif text-2xl italic leading-snug text-foreground/90 sm:text-[2rem] sm:leading-snug">
+            <blockquote
+              ref={quoteRef}
+              className="review-lines is-clamped relative whitespace-pre-line font-serif text-[0.9375rem] text-foreground md:text-[clamp(0.9375rem,1vw,1rem)]"
+            >
               {review.text}
             </blockquote>
+            {overflows ? (
+              <button
+                ref={readMoreRef}
+                type="button"
+                onClick={() => setDialogOpen(true)}
+                className="review-read-more mt-6 font-sans"
+              >
+                <span aria-hidden className="gem-rule gem-rule--rev review-more-rule" />
+                <span aria-hidden className="gem review-more-gem" />
+                Читать полностью
+                <span aria-hidden className="gem review-more-gem" />
+                <span aria-hidden className="gem-rule review-more-rule" />
+              </button>
+            ) : null}
             <p className="mt-8 font-serif text-base text-foreground">{review.name}</p>
             <div className="mt-2 flex justify-center gap-0.5" aria-label="5 из 5">
               {Array.from({ length: 5 }).map((_, star) => (
@@ -106,6 +165,41 @@ export function StudentReviews() {
         />
       </div>
       </Reveal>
+      {dialogOpen && typeof document !== "undefined"
+        ? createPortal(
+            <div className="review-read" onClick={() => setDialogOpen(false)}>
+              <button
+                ref={closeRef}
+                type="button"
+                className="review-arrow review-read-close"
+                aria-label="Закрыть"
+                onClick={() => setDialogOpen(false)}
+              >
+                ×
+              </button>
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-label={`Отзыв ${review.name}`}
+                className="review-read-column scrollbar-hide"
+                onClick={(event) => event.stopPropagation()}
+              >
+                <p className="text-center font-serif text-[1.125rem] text-foreground">{review.name}</p>
+                <div className="mt-2 flex justify-center gap-0.5" aria-label="5 из 5">
+                  {Array.from({ length: 5 }).map((_, star) => (
+                    <Star
+                      key={star}
+                      className="h-3.5 w-3.5 fill-accent-gold text-accent-gold"
+                      strokeWidth={0}
+                    />
+                  ))}
+                </div>
+                <p className="review-read-text whitespace-pre-line">{review.text}</p>
+              </div>
+            </div>,
+            document.body
+          )
+        : null}
     </div>
   );
 }

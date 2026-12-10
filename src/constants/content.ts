@@ -66,10 +66,10 @@ export const ABOUT = {
 export const MARY_FOX = {
   id: "master",
   label: "Mary Fox",
-  title: "Тату артист. Художник. Основатель",
-  titleLead: "Тату артист.",
-  titleGold: "Художник.",
-  titleEnd: "Основатель",
+  title: "Основательница. Художник. Тату артист",
+  titleLead: "Основательница.",
+  titleGold: "Тату артист.",
+  titleEnd: "Художник",
   roles: [
     "Создатель студии EUPHORIA",
     "Мастер — за плечами тысячи работ и десятки учеников",
@@ -84,7 +84,7 @@ export const MARY_FOX = {
     {
       id: "styles",
       title: "Стили и перекрытие",
-      text: "Работает в разных стилях — от простых эскизов до сложных работ. Перекрытие и исправление с продуманным эскизом под вашу задачу и анатомию.",
+      text: "Работаем в разных стилях — от простых эскизов до сложных работ. Перекрытие и исправление с продуманным эскизом под вашу задачу и анатомию.",
       href: "#gallery",
     },
     {
@@ -183,12 +183,12 @@ export const STUDIO = {
   text: "EUPHORIA создана своими руками — для комфорта, атмосферы, коворкинга мастеров и хорошего настроения.",
   photos: [
     { key: "studio", alt: "Интерьер студии EUPHORIA" },
-    { key: "studia1", alt: "Студия EUPHORIA" },
+    { key: "atmos3", alt: "Студия EUPHORIA" },
     { key: "studia2", alt: "Студия EUPHORIA" },
     { key: "studia5", alt: "Студия EUPHORIA" },
-    { key: "studia4", alt: "Студия EUPHORIA" },
+    { key: "atmos8", alt: "Студия EUPHORIA" },
     { key: "studia7", alt: "Студия EUPHORIA" },
-    { key: "studia8", alt: "Студия EUPHORIA" },
+    { key: "atmos2", alt: "Студия EUPHORIA" },
     { key: "studia3", alt: "Студия EUPHORIA" },
   ],
 } as const;
@@ -203,9 +203,9 @@ export const COWORKING = {
   text: "Рабочее место в студии: свет, стерильность и забота о вашем клиенте. Выбираете формат — пространство уже собрано.",
   cta: "Поработать с нами",
   photos: [
-    { key: "studia6" as const, alt: "Рабочее пространство студии EUPHORIA" },
-    { key: "studia3" as const, alt: "Рабочее место в студии EUPHORIA" },
-    { key: "studia7" as const, alt: "Интерьер коворкинга EUPHORIA" },
+    { key: "atmos4" as const, alt: "Рабочее место в студии EUPHORIA" },
+    { key: "atmos5" as const, alt: "Рабочее место в студии EUPHORIA" },
+    { key: "atmos7" as const, alt: "Зона отдыха студии EUPHORIA" },
   ],
   sharedNote: "+ контент по желанию",
   baseIncludes: [
@@ -388,13 +388,10 @@ export const STUDENT_REVIEWS = {
   label: "Ученики",
   title: "Отзывы учеников",
   reviews: [
-    { name: "Алина", text: "Текст отзыва появится здесь." },
-    { name: "Вера", text: "Текст отзыва появится здесь." },
-    { name: "Кирилл", text: "Текст отзыва появится здесь." },
-    { name: "Настя", text: "Текст отзыва появится здесь." },
-    { name: "Полина", text: "Текст отзыва появится здесь." },
-    { name: "Роман", text: "Текст отзыва появится здесь." },
-    { name: "Юлия", text: "Текст отзыва появится здесь." },
+    {
+      name: "Анастасия",
+      text: "Не выразить словами то, насколько я благодарна тебе, Маша, за всю ту информацию, которую я получила на твоем курсе. Мой запрос про изучение техник был удовлетворен с лихвой и даже еще больше. Куча практики на латексе, для того чтобы отточить все эти навыки ♥️ Спасибо тебе большое, за то что помогла стать тем, кем я всегда мечтала быть🥺🖤 А также за всю информацию, которая была дана бонусом вне курса",
+    },
   ],
 } as const;
 
@@ -409,6 +406,19 @@ export const GALLERY = [
   { imageKey: "tattoo8" as const, alt: "Татуировка EUPHORIA — работа 8" },
   { imageKey: "tattoo9" as const, alt: "Татуировка EUPHORIA — работа 9" },
   { imageKey: "tattoo10" as const, alt: "Татуировка EUPHORIA — работа 10" },
+] as const;
+
+export const GALLERY_SECOND = [
+  { imageKey: "tattoo11" as const, alt: "Татуировка EUPHORIA — работа 11" },
+  { imageKey: "tattoo12" as const, alt: "Татуировка EUPHORIA — работа 12" },
+  { imageKey: "tattoo13" as const, alt: "Татуировка EUPHORIA — работа 13" },
+  { imageKey: "tattoo14" as const, alt: "Татуировка EUPHORIA — работа 14" },
+  { imageKey: "tattoo15" as const, alt: "Татуировка EUPHORIA — работа 15" },
+  { imageKey: "tattoo16" as const, alt: "Татуировка EUPHORIA — работа 16" },
+  { imageKey: "tattoo17" as const, alt: "Татуировка EUPHORIA — работа 17" },
+  { imageKey: "tattoo18" as const, alt: "Татуировка EUPHORIA — работа 18" },
+  { imageKey: "tattoo19" as const, alt: "Татуировка EUPHORIA — работа 19" },
+  { imageKey: "tattoo20" as const, alt: "Татуировка EUPHORIA — работа 20" },
 ] as const;
 
 export const OFFER = {

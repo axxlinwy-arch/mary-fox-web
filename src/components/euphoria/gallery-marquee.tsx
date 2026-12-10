@@ -12,7 +12,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { motion, useMotionValue } from "framer-motion";
 import { X } from "lucide-react";
-import { GALLERY } from "@/constants/content";
+import { GALLERY, GALLERY_SECOND } from "@/constants/content";
 import { ASSETS } from "@/constants/site";
 import { cn } from "@/lib/utils";
 
@@ -27,6 +27,16 @@ const IMAGE_MAP = {
   tattoo8: ASSETS.tattoo8,
   tattoo9: ASSETS.tattoo9,
   tattoo10: ASSETS.tattoo10,
+  tattoo11: ASSETS.tattoo11,
+  tattoo12: ASSETS.tattoo12,
+  tattoo13: ASSETS.tattoo13,
+  tattoo14: ASSETS.tattoo14,
+  tattoo15: ASSETS.tattoo15,
+  tattoo16: ASSETS.tattoo16,
+  tattoo17: ASSETS.tattoo17,
+  tattoo18: ASSETS.tattoo18,
+  tattoo19: ASSETS.tattoo19,
+  tattoo20: ASSETS.tattoo20,
 } as const;
 
 type GalleryImageKey = keyof typeof IMAGE_MAP;
@@ -42,6 +52,21 @@ const IMAGE_SIZE: Record<GalleryImageKey, { width: number; height: number }> = {
   tattoo8: { width: 960, height: 1280 },
   tattoo9: { width: 720, height: 1280 },
   tattoo10: { width: 960, height: 1280 },
+  tattoo11: { width: 960, height: 1280 },
+  tattoo12: { width: 960, height: 1280 },
+  tattoo13: { width: 720, height: 1280 },
+  tattoo14: { width: 556, height: 863 },
+  tattoo15: { width: 720, height: 1280 },
+  tattoo16: { width: 960, height: 1280 },
+  tattoo17: { width: 937, height: 1280 },
+  tattoo18: { width: 720, height: 1280 },
+  tattoo19: { width: 720, height: 1280 },
+  tattoo20: { width: 720, height: 1280 },
+};
+
+type GalleryItem = {
+  imageKey: GalleryImageKey;
+  alt: string;
 };
 
 const AUTO_SCROLL_PX_PER_SEC = 38;
@@ -142,11 +167,13 @@ function GalleryLightbox({
 }
 
 function MarqueeRow({
+  items,
   direction,
   paused,
   inView,
   onOpen,
 }: {
+  items: readonly GalleryItem[];
   direction: 1 | -1;
   paused: boolean;
   inView: boolean;
@@ -225,7 +252,7 @@ function MarqueeRow({
   };
 
   const renderSet = (keyPrefix: string, eager: boolean) =>
-    GALLERY.map((item, index) => (
+    items.map((item, index) => (
       <GalleryCard
         key={`${keyPrefix}-${item.imageKey}`}
         src={IMAGE_MAP[item.imageKey]}
@@ -311,7 +338,7 @@ export function GalleryMarquee() {
     };
   }, [selectedKey]);
 
-  const selectedItem = GALLERY.find((item) => item.imageKey === selectedKey);
+  const selectedItem = [...GALLERY, ...GALLERY_SECOND].find((item) => item.imageKey === selectedKey);
 
   return (
     <section
@@ -340,6 +367,7 @@ export function GalleryMarquee() {
 
         <div className="gallery-row-in">
           <MarqueeRow
+            items={GALLERY}
             direction={-1}
             paused={selectedKey !== null}
             inView={inView}
@@ -348,6 +376,7 @@ export function GalleryMarquee() {
         </div>
         <div className="gallery-row-in gallery-row-in--from-left mt-6 md:mt-8">
           <MarqueeRow
+            items={GALLERY_SECOND}
             direction={1}
             paused={selectedKey !== null}
             inView={inView}

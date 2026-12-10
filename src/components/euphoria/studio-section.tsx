@@ -17,13 +17,13 @@ function rootScale() {
 
 const STUDIO_IMAGES = {
   studio: ASSETS.studio,
-  studia1: ASSETS.studia1,
+  atmos3: ASSETS.atmos3,
   studia2: ASSETS.studia2,
   studia3: ASSETS.studia3,
-  studia4: ASSETS.studia4,
+  atmos8: ASSETS.atmos8,
   studia5: ASSETS.studia5,
   studia7: ASSETS.studia7,
-  studia8: ASSETS.studia8,
+  atmos2: ASSETS.atmos2,
 } as const;
 
 type StudioPhotoKey = keyof typeof STUDIO_IMAGES;
