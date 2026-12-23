@@ -2827,6 +2827,22 @@
   }
 }
 
+#student-reviews .review-read-more[aria-hidden="true"] {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  #student-reviews .review-lines.is-clamped {
+    -webkit-line-clamp: 5;
+    height: calc(5 * 1.65em);
+  }
+
+  #student-reviews .review-read-more[aria-hidden="true"] {
+    display: inline-flex;
+    visibility: hidden;
+  }
+}
+
 .review-enter {
   animation: hero-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
@@ -17,7 +17,6 @@ export function StudentReviews() {
   const [index, setIndex] = useState(0);
   const [overflows, setOverflows] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
-  const quoteRef = useRef<HTMLQuoteElement>(null);
   const readMoreRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const review = reviews[index];
@@ -30,8 +29,7 @@ export function StudentReviews() {
     [total]
   );
 
-  useLayoutEffect(() => {
-    const quote = quoteRef.current;
+  const measureQuote = useCallback((quote: HTMLQuoteElement | null) => {
     if (!quote) return;
 
     const measure = () => {
@@ -45,7 +43,7 @@ export function StudentReviews() {
       if (quote.isConnected) measure();
     });
     return () => observer.disconnect();
-  }, [index]);
+  }, []);
 
   useEffect(() => {
     if (!dialogOpen) return;
@@ -92,32 +90,32 @@ export function StudentReviews() {
 
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
-            key={review.name}
+            key={index}
             initial={reduced ? false : { opacity: 0, y: "1rem" }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: "-1rem" }}
             transition={{ duration: reduced ? 0 : 0.45, ease }}
           >
             <blockquote
-              ref={quoteRef}
+              ref={measureQuote}
               className="review-lines is-clamped relative whitespace-pre-line font-serif text-[0.9375rem] text-foreground md:text-[clamp(0.9375rem,1vw,1rem)]"
             >
               {review.text}
             </blockquote>
-            {overflows ? (
-              <button
-                ref={readMoreRef}
-                type="button"
-                onClick={() => setDialogOpen(true)}
-                className="review-read-more mt-6 font-sans"
-              >
-                <span aria-hidden className="gem-rule gem-rule--rev review-more-rule" />
-                <span aria-hidden className="gem review-more-gem" />
-                Читать полностью
-                <span aria-hidden className="gem review-more-gem" />
-                <span aria-hidden className="gem-rule review-more-rule" />
-              </button>
-            ) : null}
+            <button
+              ref={readMoreRef}
+              type="button"
+              aria-hidden={!overflows}
+              disabled={!overflows}
+              onClick={() => setDialogOpen(true)}
+              className="review-read-more mt-6 font-sans"
+            >
+              <span aria-hidden className="gem-rule gem-rule--rev review-more-rule" />
+              <span aria-hidden className="gem review-more-gem" />
+              Читать полностью
+              <span aria-hidden className="gem review-more-gem" />
+              <span aria-hidden className="gem-rule review-more-rule" />
+            </button>
             <p className="mt-8 font-serif text-base text-foreground">{review.name}</p>
             <div className="mt-2 flex justify-center gap-0.5" aria-label="5 из 5">
               {Array.from({ length: 5 }).map((_, star) => (
@@ -182,7 +180,9 @@ export function StudentReviews() {
                 aria-modal="true"
                 aria-label={`Отзыв ${review.name}`}
                 className="review-read-column scrollbar-hide"
-                onClick={(event) => event.stopPropagation()}
+                onClick={(event) => {
+                  if (event.target !== event.currentTarget) event.stopPropagation();
+                }}
               >
                 <p className="text-center font-serif text-[1.125rem] text-foreground">{review.name}</p>
                 <div className="mt-2 flex justify-center gap-0.5" aria-label="5 из 5">

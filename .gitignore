@@ -39,3 +39,14 @@ next-env.d.ts
 .vercel
 
 .tmp-verify/
+
+# Local editor settings
+/.vscode/
+/.idea/
+
+# Local environment and temporary files
+.env
+.env.*
+!.env.example
+*.log
+Thumbs.db

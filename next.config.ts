@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/documents/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      {
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },

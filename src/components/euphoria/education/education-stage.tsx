@@ -91,9 +91,6 @@ export function EducationStage({
                   ◆ {tag}
                 </span>
               ))}
-              <span className={cn("whitespace-nowrap", stage.duration === "—" && "max-lg:hidden")}>
-                ◆ {stage.duration}
-              </span>
             </span>
           </span>
           {stage.locked ? (
@@ -118,7 +115,7 @@ export function EducationStage({
           id={panelId}
           role={open ? "region" : undefined}
           aria-labelledby={triggerId}
-          className="col-start-2 min-w-0"
+          className="col-span-full min-w-0 lg:col-start-2 lg:col-end-3"
         >
           <AnimatePresence initial={false}>
             {open ? (
@@ -229,6 +226,9 @@ function StageBody({ stage, reduced }: { stage: Stage; reduced: boolean }) {
       <div className="pb-1">
         <div className={cn(SHOW_MOBILE_CIRCLES ? "lg:pt-6" : "pt-6")}>
           {SHOW_MOBILE_CIRCLES ? <MobileStageCircle stage={stage} reduced={reduced} /> : null}
+          <p className="mb-5 max-w-xl text-sm leading-relaxed text-foreground/70 sm:text-[0.9375rem]">
+            {stage.description}
+          </p>
           {stage.tracks.map((track, index) => (
             <div key={track.label}>
               {index > 0 ? (
@@ -240,13 +240,15 @@ function StageBody({ stage, reduced }: { stage: Stage; reduced: boolean }) {
               <p className="text-[0.625rem] uppercase tracking-[0.32em] text-accent-gold sm:text-[0.6875rem]">
                 {track.label}
               </p>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-foreground/70 sm:text-[0.9375rem]">
-                {track.text}
-              </p>
+              {track.text ? (
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-foreground/70 sm:text-[0.9375rem]">
+                  {track.text}
+                </p>
+              ) : null}
+              {track.items ? <StageItems items={track.items} /> : null}
             </div>
           ))}
         </div>
-        <Duration value={stage.duration} />
       </div>
     );
   }
@@ -255,33 +257,22 @@ function StageBody({ stage, reduced }: { stage: Stage; reduced: boolean }) {
     <div className="pb-1">
       <div className={cn(SHOW_MOBILE_CIRCLES ? "lg:pt-6" : "pt-6")}>
         {SHOW_MOBILE_CIRCLES ? <MobileStageCircle stage={stage} reduced={reduced} /> : null}
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_1px_minmax(0,7fr)] lg:gap-8">
-        <p className="text-sm leading-relaxed text-foreground/70 sm:text-[0.9375rem]">
-          {stage.description}
-        </p>
-        <div
-          aria-hidden
-          className="h-px w-full bg-[linear-gradient(90deg,transparent,rgba(245,181,27,0.55),transparent)] lg:h-auto lg:w-px lg:bg-[linear-gradient(180deg,transparent,rgba(245,181,27,0.6),transparent)]"
-        />
-        <div>
-          <p className="text-[0.625rem] uppercase tracking-[0.32em] text-accent-gold sm:text-[0.6875rem]">
-            Что внутри
+        <div className="grid gap-6">
+          <p className="text-sm leading-relaxed text-foreground/70 sm:text-[0.9375rem]">
+            {stage.description}
           </p>
-          <ul className="mt-4 space-y-3">
-            {stage.items.map((item) => (
-              <li
-                key={item}
-                className="flex gap-3 text-sm leading-relaxed text-foreground/70 sm:text-[0.9375rem]"
-              >
-                <span aria-hidden className="mt-[0.7em] h-px w-4 shrink-0 bg-accent-gold/70" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+          <div
+            aria-hidden
+            className="h-px w-full bg-[linear-gradient(90deg,transparent,rgba(245,181,27,0.55),transparent)]"
+          />
+          <div>
+            <p className="text-[0.625rem] uppercase tracking-[0.32em] text-accent-gold sm:text-[0.6875rem]">
+              Что внутри
+            </p>
+            <StageItems items={stage.items} />
+          </div>
         </div>
       </div>
-      <Duration value={stage.duration} />
     </div>
   );
 }
@@ -337,11 +328,19 @@ function MobileStageCircle({ stage, reduced }: { stage: Stage; reduced: boolean 
   );
 }
 
-function Duration({ value }: { value: string }) {
+function StageItems({ items }: { items: string[] }) {
   return (
-    <p className="mt-6 text-[0.6875rem] uppercase tracking-[0.22em] text-accent-gold">
-      Длительность: {value}
-    </p>
+    <ul className="mt-4 space-y-3">
+      {items.map((item) => (
+        <li
+          key={item}
+          className="flex gap-3 text-sm leading-relaxed text-foreground/70 sm:text-[0.9375rem]"
+        >
+          <span aria-hidden className="mt-[0.7em] h-px w-4 shrink-0 bg-accent-gold/70" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 

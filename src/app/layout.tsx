@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     images: [ASSETS.podelit],
   },
   robots: {
-    index: true,
+    index: false,
     follow: true,
   },
   icons: {

@@ -81,9 +81,22 @@ export function EuphoriaFooter() {
             className="h-px w-full bg-[linear-gradient(90deg,transparent,rgba(245,181,27,0.55)_42%,rgba(242,27,131,0.45)_62%,transparent)]"
           />
           <div className="flex flex-col justify-between gap-4 pt-8 sm:flex-row">
-            <p>
-              © {new Date().getFullYear()} {SITE.shortName}. {CONTACT.legalEntity}.
-            </p>
+            <div className="space-y-2">
+              <p>
+                © {new Date().getFullYear()} {SITE.shortName}. {CONTACT.legalEntity}.
+              </p>
+              <p>
+                Сайт разработан{" "}
+                <a
+                  href="https://www.instagram.com/axxlinwy/?hl=ru"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors duration-300 hover:text-accent focus-visible:text-accent"
+                >
+                  @axxlinwy
+                </a>
+              </p>
+            </div>
             <p>Республика Беларусь, г. Минск</p>
           </div>
         </Reveal>

@@ -20,7 +20,7 @@ export function EducationSection() {
   const reduced = useReducedMotion() === true;
   const sectionRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openIds, setOpenIds] = useState<string[]>([]);
   const [seen, setSeen] = useState<string[]>([]);
 
   const { scrollYProgress: threadProgress } = useScroll({
@@ -50,7 +50,7 @@ export function EducationSection() {
     return ordered.at(-1) ?? null;
   }, [seen]);
 
-  const bustId = openId ?? scrollActiveId ?? stages[0].id;
+  const bustId = openIds.at(-1) ?? scrollActiveId ?? stages[0].id;
   const activeStage = stages.find((stage) => stage.id === bustId) ?? stages[0];
   const petrified = activeStage.locked === true;
   const activeCircle = petrified ? -1 : stages.indexOf(activeStage);
@@ -96,14 +96,18 @@ export function EducationSection() {
                 <EducationStage
                   key={stage.id}
                   stage={stage}
-                  open={openId === stage.id}
-                  active={openId === stage.id || (openId === null && bustId === stage.id)}
+                  open={openIds.includes(stage.id)}
+                  active={openIds.includes(stage.id) || (openIds.length === 0 && bustId === stage.id)}
                   reduced={reduced}
                   showDivider={index < stages.length - 1}
                   listRef={listRef}
                   progress={threadProgress}
                   onToggle={() =>
-                    setOpenId((current) => (current === stage.id ? null : stage.id))
+                    setOpenIds((current) =>
+                      current.includes(stage.id)
+                        ? current.filter((id) => id !== stage.id)
+                        : [...current, stage.id]
+                    )
                   }
                   onInView={onInView}
                 />
