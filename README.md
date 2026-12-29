@@ -1,78 +1,49 @@
-# Mary Fox Tattoo Studio
+# EUPHORIA · Минск
 
-Премиальный фронтенд-сайт тату-студии Mary Fox. Визуальный скелет для дальнейшего развития в образовательную платформу.
+Одностраничный сайт тату-студии. Основной путь посетителя — открыть ссылку из Instagram, посмотреть работы, перейти к мастеру или прочитать оферту. Заказы, оплата, авторизация и база данных в проект не входят.
 
-## Tech Stack
+[Обслуживание и восстановление](docs/MAINTENANCE.md) · [Проверка релиза](RELEASE_CHECKLIST.md) · [Памятка для лендинга](docs/LANDING.md) · [Памятка для магазина](docs/STORE.md)
 
-- **Next.js 15** (App Router)
-- **TypeScript**
-- **TailwindCSS**
-- **shadcn/ui**
-- **Framer Motion**
-- **Lucide Icons**
+## Запуск с чистой копии
 
-## Getting Started
+Проверенная среда — Windows, Node.js 24 LTS, npm 11. Для первой установки и сборки нужен интернет, в том числе для next/font/google. В PowerShell при ограничении выполнения npm.ps1 используйте npm.cmd.
 
-```bash
-npm install
-npm run dev
+```sh
+npm ci
+npm run dev -- --hostname 127.0.0.1 --port 3000
 ```
 
-Откройте [http://localhost:3000](http://localhost:3000)
+[Открыть разработку](http://127.0.0.1:3000). Остановить через Ctrl+C. Для проверки перед выпуском выполните по порядку, разбирая ошибки каждого шага.
 
-## Project Structure
-
-```
-src/
-├── app/              # Pages & routing (App Router)
-├── components/
-│   ├── layout/       # Navbar, Footer, LoadingScreen
-│   ├── shared/       # Reusable UI components
-│   └── ui/           # shadcn/ui primitives
-├── sections/         # Page sections (Home, etc.)
-├── features/         # Future modules (auth, payments, CRM...)
-├── mock/             # Mock data
-├── types/            # TypeScript types
-├── constants/        # Site config & constants
-└── lib/              # Utilities
+```sh
+npm run lint
+npm audit
+npm run build
+npm run start -- -H 127.0.0.1 -p 3104
 ```
 
-## Pages
+[Открыть production-сборку](http://127.0.0.1:3104). Она показывает состояние на момент сборки. Не запускайте dev и build одновременно в одной папке, они используют общий каталог .next. Для сравнения двух версий подойдут отдельные рабочие копии.
 
-| Route | Description |
-|-------|-------------|
-| `/` | Home — все секции на одной странице |
-| `/about` | О студии |
-| `/artists` | Список мастеров |
-| `/artists/[slug]` | Страница мастера |
-| `/book` | Запись на сеанс (UI) |
-| `/education` | Курсы |
-| `/education/[slug]` | Страница курса |
-| `/shop` | Магазин (UI) |
-| `/studio` | Фото студии |
-| `/vacancies` | Вакансии |
-| `/contacts` | Контакты |
+## Что где менять
 
-## Brand Colors
+| Задача | Файл или папка |
+|---|---|
+| Контакты, соцсети, адреса картинок, URL сайта | [site.ts](src/constants/site.ts) |
+| Тексты, отзывы, списки фотографий, путь PDF | [content.ts](src/constants/content.ts) |
+| Вкладки обучения | [stages.ts](src/components/euphoria/education/stages.ts) и [education-stage.tsx](src/components/euphoria/education/education-stage.tsx) |
+| Последовательность секций | [page.tsx](src/app/page.tsx). Оферта вложена в EducationSection |
+| Шапка, подвал, галерея, модальные окна | [Компоненты](src/components/euphoria) |
+| Цвета, адаптивность, анимации | [globals.css](src/app/globals.css), Tailwind, Framer Motion |
+| Шрифты, заголовок вкладки, превью ссылки и noindex | [layout.tsx](src/app/layout.tsx) |
+| Заголовки безопасности, ограничения картинок, старые адреса | [next.config.ts](next.config.ts) |
+| Файлы, доступные всем по URL | public/assets/euphoria и public/documents |
 
-- Background: `#FFFFFF`
-- Cards: `#F8F8FA`
-- Text: `#0E0E10`
-- Accent: `#FF1493`
+## Особенности размещения
 
-## Future Features (Architecture Ready)
+Главная страница предварительно рендерится Next.js App Router. /offer возвращает 308 на /#offer. Старые адреса, включая /shop и /book, возвращают 307 на /. При добавлении настоящих страниц сначала уберите соответствующее правило перенаправления.
 
-- Authentication (`features/auth`)
-- Online courses (`features/courses`)
-- User dashboard (`features/dashboard`)
-- Payments (`features/payments`)
-- Schedule & CRM (`features/schedule`)
-- Admin panel (`features/admin`)
-- E-commerce (`features/shop`)
+Перед сборкой проверьте NEXT_PUBLIC_SITE_URL в .env.local или панели хостинга. Укажите полный адрес сайта с https без пути и без якоря. Приоритет — NEXT_PUBLIC_SITE_URL, затем VERCEL_PROJECT_PRODUCTION_URL, затем https://euphoria-minsk.vercel.app. Переменные NEXT_PUBLIC_ доступны посетителям. После изменения пересоберите сайт.
 
-## Notes
+Страница и PDF работают с noindex. Это не ограничение доступа. При включении SEO отдельно согласуйте индексацию документа, проверьте canonical, robots.txt, sitemap.xml и превью для мессенджеров.
 
-- Все данные — mock, без API и базы данных
-- Формы показывают UI успеха, но ничего не отправляют
-- Изображения — Unsplash (легко заменить в `src/mock/data.ts`)
-- Логотип: `public/assets/logo.png`
+Для переноса на другой хостинг самый прямой путь — поддерживаемый Node.js, npm ci, npm run build и npm run start за HTTPS-прокси. Обычная выгрузка папки public не разворачивает сайт. Для статического экспорта потребуется отдельно перенести оптимизацию изображений, редиректы и HTTP-заголовки, затем сравнить поведение ссылок и PDF.

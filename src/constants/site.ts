@@ -11,7 +11,7 @@ function resolveSiteUrl(): string {
   const fromVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   if (fromVercel) return withHttps(fromVercel);
 
-  return "https://euphoria.vercel.app";
+  return "https://euphoria-minsk.vercel.app";
 }
 
 export const SITE_URL = resolveSiteUrl();
