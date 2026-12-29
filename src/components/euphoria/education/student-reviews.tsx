@@ -117,7 +117,7 @@ export function StudentReviews() {
               <span aria-hidden className="gem-rule review-more-rule" />
             </button>
             <p className="mt-8 font-serif text-base text-foreground">{review.name}</p>
-            <div className="mt-2 flex justify-center gap-0.5" aria-label="5 из 5">
+            <div className="mt-2 flex justify-center gap-0.5" role="img" aria-label="5 из 5">
               {Array.from({ length: 5 }).map((_, star) => (
                 <Star
                   key={star}
@@ -185,7 +185,7 @@ export function StudentReviews() {
                 }}
               >
                 <p className="text-center font-serif text-[1.125rem] text-foreground">{review.name}</p>
-                <div className="mt-2 flex justify-center gap-0.5" aria-label="5 из 5">
+                <div className="mt-2 flex justify-center gap-0.5" role="img" aria-label="5 из 5">
                   {Array.from({ length: 5 }).map((_, star) => (
                     <Star
                       key={star}

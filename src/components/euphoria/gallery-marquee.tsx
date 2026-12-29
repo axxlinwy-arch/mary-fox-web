@@ -86,6 +86,7 @@ function GalleryCard({
   width,
   height,
   onOpen,
+  duplicate,
   dragGuardRef,
 }: {
   src: string;
@@ -93,11 +94,13 @@ function GalleryCard({
   width: number;
   height: number;
   onOpen: () => void;
+  duplicate: boolean;
   dragGuardRef: MutableRefObject<boolean>;
 }) {
   return (
     <button
       type="button"
+      tabIndex={duplicate ? -1 : undefined}
       aria-label={`Открыть: ${alt}`}
       onClick={() => {
         if (dragGuardRef.current) return;
@@ -257,6 +260,7 @@ function MarqueeRow({
         alt={item.alt}
         width={IMAGE_SIZE[item.imageKey].width}
         height={IMAGE_SIZE[item.imageKey].height}
+        duplicate={keyPrefix === "b"}
         dragGuardRef={dragGuardRef}
         onOpen={() => onOpen(item.imageKey)}
       />

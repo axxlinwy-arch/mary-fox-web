@@ -204,7 +204,7 @@ export function TestimonialsSection() {
           >
             <div key={index} className="review-enter">
               <p className="reviews-name font-serif text-[0.9375rem] text-foreground">{review.name}</p>
-              <p className="mt-[0.4rem] text-[0.75rem] tracking-[0.2em] text-[#f5b51b] md:mt-1" aria-label="Оценка 5 из 5">
+              <p className="mt-[0.4rem] text-[0.75rem] tracking-[0.2em] text-[#f5b51b] md:mt-1" role="img" aria-label="Оценка 5 из 5">
                 ★★★★★
               </p>
               <blockquote
@@ -282,7 +282,7 @@ export function TestimonialsSection() {
                 onClick={(event) => event.stopPropagation()}
               >
                 <ReviewName name={review.name} className="text-center font-serif text-[1.125rem] text-foreground" />
-                <p className="mt-1 text-center text-[0.75rem] tracking-[0.2em] text-[#f5b51b]" aria-label="Оценка 5 из 5">
+                <p className="mt-1 text-center text-[0.75rem] tracking-[0.2em] text-[#f5b51b]" role="img" aria-label="Оценка 5 из 5">
                   ★★★★★
                 </p>
                 <p className="review-read-text">{review.text}</p>

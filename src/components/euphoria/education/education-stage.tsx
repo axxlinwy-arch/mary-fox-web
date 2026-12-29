@@ -64,7 +64,7 @@ export function EducationStage({
         />
       </div>
 
-      <div className="grid min-w-0 grid-cols-[3.5rem_minmax(0,1fr)_auto] items-start gap-x-3 py-8 sm:grid-cols-[4.75rem_minmax(0,1fr)_auto] sm:gap-x-5 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-6 lg:py-10">
+      <div className="grid min-w-0 grid-cols-[3.5rem_minmax(0,1fr)_auto] items-start gap-x-3 max-[390px]:gap-x-2 py-8 sm:grid-cols-[4.75rem_minmax(0,1fr)_auto] sm:gap-x-5 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-6 lg:py-10">
         <button
           ref={buttonRef}
           id={triggerId}
@@ -78,7 +78,7 @@ export function EducationStage({
           <span className="min-w-0 pt-1 lg:pt-2">
             <span
               className={cn(
-                "block font-serif text-[1.7rem] font-semibold leading-[1.12] transition-transform duration-300 motion-reduce:transition-none sm:text-3xl lg:text-4xl",
+                "block font-serif text-[clamp(1.2rem,calc(12vw_-_1.2rem),1.7rem)] font-semibold leading-[1.12] transition-transform duration-300 motion-reduce:transition-none sm:text-3xl lg:text-4xl",
                 stage.locked ? "text-gradient-stone" : "text-foreground",
                 !reduced && "group-hover:translate-x-2"
               )}

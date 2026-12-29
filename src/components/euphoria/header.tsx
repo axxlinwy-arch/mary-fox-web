@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -8,10 +8,18 @@ import { Menu, X } from "lucide-react";
 import { CONTACT, ASSETS } from "@/constants/site";
 
 export function EuphoriaHeader() {
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-[#090709]">
+    <header
+      onKeyDown={(event) => {
+        if (mobileOpen && event.key === "Escape") {
+          setMobileOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+      className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-[#090709]">
       <nav
         className="mx-auto flex h-16 w-full max-w-[120rem] items-center justify-between px-5 xl:h-20 xl:px-16"
       >
@@ -60,6 +68,8 @@ export function EuphoriaHeader() {
         <button
           type="button"
           className="xl:hidden p-2 text-foreground"
+          ref={menuButton}
+          aria-expanded={mobileOpen}
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Меню"
         >
