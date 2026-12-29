@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Instagram } from "lucide-react";
 import { CONTACT, SITE } from "@/constants/site";
 import { EuphoriaLogo } from "@/components/euphoria/logo";
@@ -67,9 +68,9 @@ export function EuphoriaFooter() {
               <div className="space-y-3 text-sm leading-5 text-[#F1ECE5]">
                 <p>{CONTACT.legalEntity}</p>
                 <p>УНП {CONTACT.unp}</p>
-                <a href="/#offer" className="block transition-colors duration-300 hover:text-accent">
+                <Link href="/#offer" className="block transition-colors duration-300 hover:text-accent">
                   Публичная оферта
-                </a>
+                </Link>
               </div>
             </div>
           </Reveal>

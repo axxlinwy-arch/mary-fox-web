@@ -44,12 +44,12 @@ export function EuphoriaHeader() {
           <a href="#contacts" className="text-sm text-foreground transition-colors duration-300 hover:text-accent">
             Контакты
           </a>
-          <a
+          <Link
             href="/#offer"
             className="btn-cta inline-flex items-center rounded-full px-5 py-2 text-sm font-semibold tracking-[0.04em]"
           >
             Оферта
-          </a>
+          </Link>
         </div>
 
         <button
@@ -89,13 +89,13 @@ export function EuphoriaHeader() {
           <a href="#contacts" onClick={() => setMobileOpen(false)} className="block text-lg text-foreground">
             Контакты
           </a>
-          <a
+          <Link
             href="/#offer"
             onClick={() => setMobileOpen(false)}
             className="btn-cta inline-flex items-center rounded-full px-5 py-2 text-sm font-semibold tracking-[0.04em]"
           >
             Оферта
-          </a>
+          </Link>
         </motion.div>
       )}
     </header>
