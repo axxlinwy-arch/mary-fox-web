@@ -113,7 +113,14 @@ function MfStatRings() {
   useEffect(() => {
     if (!done || reducedRef.current) return;
     let cancelled = false;
-    const timers: number[] = [];
+    const timers = new Set<number>();
+    const later = (callback: () => void, delay: number) => {
+      const id = window.setTimeout(() => {
+        timers.delete(id);
+        callback();
+      }, delay);
+      timers.add(id);
+    };
     const pulse = (ring: number) => {
       if (cancelled || document.hidden) return;
       setIdleSpark((prev) => {
@@ -121,20 +128,18 @@ function MfStatRings() {
         next[ring] = true;
         return next;
       });
-      timers.push(
-        window.setTimeout(() => {
-          if (cancelled) return;
-          setIdleSpark((prev) => {
-            const next = [...prev];
-            next[ring] = false;
-            return next;
-          });
-        }, 1200)
-      );
+      later(() => {
+        if (cancelled) return;
+        setIdleSpark((prev) => {
+          const next = [...prev];
+          next[ring] = false;
+          return next;
+        });
+      }, 1200);
     };
     const loop = () => {
       pulse(0);
-      timers.push(window.setTimeout(() => pulse(1), 3500));
+      later(() => pulse(1), 3500);
     };
     const intervalId = window.setInterval(loop, 7000);
     return () => {

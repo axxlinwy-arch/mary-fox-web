@@ -84,6 +84,8 @@ export function ScrollEntrance() {
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const seen = new WeakSet<Element>();
+    // Refresh on DOM changes, not on every scroll frame.
+    let pending: Element[] | null = null;
     let frame = 0;
     let observer: IntersectionObserver | null = null;
 
@@ -95,9 +97,11 @@ export function ScrollEntrance() {
     const collectVisible = () => {
       const mobile = isMobile();
       const batch: Element[] = [];
-      document.querySelectorAll(SELECTOR).forEach((node) => {
-        if (seen.has(node) || node.classList.contains("is-shown")) return;
-        if (node.closest(".hero, header.fixed")) return;
+      pending ??= Array.from(document.querySelectorAll(SELECTOR)).filter(
+        (node) => !node.closest(".hero, header.fixed")
+      );
+      pending = pending.filter((node) => !seen.has(node) && !node.classList.contains("is-shown"));
+      pending.forEach((node) => {
         if (
           node.classList.contains("studio-photo-in") &&
           node.closest(".studio-sat:not(.is-shown)")
@@ -166,7 +170,14 @@ export function ScrollEntrance() {
     window.visualViewport?.addEventListener("scroll", onMove);
     const later = window.setTimeout(onMove, 400);
     const mutations = new MutationObserver((records) => {
-      if (records.some((record) => record.addedNodes.length > 0)) schedule();
+      if (records.some((record) =>
+        [...Array.from(record.addedNodes), ...Array.from(record.removedNodes)].some(
+          (node) => node instanceof Element
+        )
+      )) {
+        pending = null;
+        schedule();
+      }
     });
     mutations.observe(document.body, { childList: true, subtree: true });
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
@@ -15,8 +16,12 @@ export function EuphoriaHeader() {
         className="mx-auto flex h-16 w-full max-w-[120rem] items-center justify-between px-5 xl:h-20 xl:px-16"
       >
         <Link href="/" className="group block leading-none">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
+            width={1942}
+            height={809}
+            sizes="(min-width: 1280px) 77px, 68px"
+            quality={95}
+            loading="eager"
             src={ASSETS.euphNadpis}
             alt="EUPHORIA Tattoo Studio"
             decoding="async"
