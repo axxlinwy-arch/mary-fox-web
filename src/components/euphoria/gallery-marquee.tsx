@@ -85,7 +85,6 @@ function GalleryCard({
   alt,
   width,
   height,
-  eager,
   onOpen,
   dragGuardRef,
 }: {
@@ -93,7 +92,6 @@ function GalleryCard({
   alt: string;
   width: number;
   height: number;
-  eager?: boolean;
   onOpen: () => void;
   dragGuardRef: MutableRefObject<boolean>;
 }) {
@@ -113,7 +111,7 @@ function GalleryCard({
         alt={alt}
         width={width}
         height={height}
-        loading={eager ? "eager" : "lazy"}
+        loading="lazy"
         draggable={false}
         unoptimized
         className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
@@ -251,15 +249,14 @@ function MarqueeRow({
     dragGuardRef.current = false;
   };
 
-  const renderSet = (keyPrefix: string, eager: boolean) =>
-    items.map((item, index) => (
+  const renderSet = (keyPrefix: string) =>
+    items.map((item) => (
       <GalleryCard
         key={`${keyPrefix}-${item.imageKey}`}
         src={IMAGE_MAP[item.imageKey]}
         alt={item.alt}
         width={IMAGE_SIZE[item.imageKey].width}
         height={IMAGE_SIZE[item.imageKey].height}
-        eager={eager && index < 4}
         dragGuardRef={dragGuardRef}
         onOpen={() => onOpen(item.imageKey)}
       />
@@ -283,10 +280,10 @@ function MarqueeRow({
       onDragEnd={handleDragEnd}
     >
       <div ref={loopSetRef} className="flex shrink-0 gap-4 md:gap-6">
-        {renderSet("a", true)}
+        {renderSet("a")}
       </div>
       <div className="flex shrink-0 gap-4 md:gap-6" aria-hidden>
-        {renderSet("b", false)}
+        {renderSet("b")}
       </div>
     </motion.div>
   );

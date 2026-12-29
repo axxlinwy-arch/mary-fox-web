@@ -245,14 +245,12 @@ function PhotoFrame({
   src,
   alt,
   sizes,
-  priority,
   className,
   imageClassName,
 }: {
   src: string;
   alt: string;
   sizes: string;
-  priority?: boolean;
   className?: string;
   imageClassName?: string;
 }) {
@@ -264,7 +262,6 @@ function PhotoFrame({
         fill
         className={cn("object-cover", imageClassName ?? (src === ASSETS.mary && "object-top"))}
         sizes={sizes}
-        priority={priority}
       />
     </div>
   );
@@ -309,7 +306,6 @@ function MobilePhotoCarousel() {
                   fill
                   className={cn("object-cover", photo.src === ASSETS.mary && "object-top")}
                   sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1024px) 76vw, 26.25rem"
-                  priority={i === 0}
                 />
               </div>
             ))}
@@ -429,7 +425,6 @@ export function MasterSection() {
                   src={ASSETS.mary}
                   alt={`${MARY_FOX.label} — ${MARY_FOX.title}`}
                   sizes="26.25rem"
-                  priority
                   className="aspect-[3/4] w-full"
                 />
               </div>
@@ -456,7 +451,7 @@ export function MasterSection() {
             >
               <div className={cn("master-bust-frame", bustOnLeft ? "master-bust-frame--left from-left" : "master-bust-frame--right from-right")}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={HIGHLIGHT_BUST[item.id]} alt="" className="master-bust" />
+                <img loading="lazy" src={HIGHLIGHT_BUST[item.id]} alt="" className="master-bust" />
               </div>
               <div
                 className={cn(
@@ -494,7 +489,7 @@ export function MasterSection() {
               <div className="mf-bust">
                 <div className="from-right">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={HIGHLIGHT_BUST[item.id]} alt="" />
+                  <img loading="lazy" src={HIGHLIGHT_BUST[item.id]} alt="" />
                 </div>
               </div>
             </a>

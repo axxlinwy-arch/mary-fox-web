@@ -35,6 +35,7 @@ export function CertificateCta() {
             <div className="relative aspect-[15/11]">
               <motion.img
                 src={ASSETS.team}
+                loading="lazy"
                 alt="Выпуск учеников EUPHORIA"
                 draggable={false}
                 style={

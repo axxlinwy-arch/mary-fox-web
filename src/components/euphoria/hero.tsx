@@ -40,6 +40,7 @@ export function EuphoriaHero() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={ASSETS.dimPhoto}
+        loading="lazy"
         alt=""
         className="pointer-events-none absolute -bottom-[12%] -left-[10%] z-[2] hidden h-[92%] w-[58%] object-cover object-left-bottom mix-blend-screen brightness-125 saturate-150 contrast-125 xl:block"
       />

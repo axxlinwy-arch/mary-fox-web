@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type TouchEvent } from "react";
 import { createPortal } from "react-dom";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { TESTIMONIALS, TESTIMONIALS_INTRO } from "@/constants/content";
 import { ASSETS, CONTACT } from "@/constants/site";
@@ -29,6 +29,8 @@ export function TestimonialsSection() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const reduced = useReducedMotion() === true;
   const sectionRef = useRef<HTMLElement>(null);
+  const nearReviews = useInView(sectionRef, { once: true, margin: "1400px 0px" });
+  const mobileBackground = nearReviews ? `url(${ASSETS.fonzmeimob})` : undefined;
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"],
@@ -128,6 +130,7 @@ export function TestimonialsSection() {
             <source media="(min-width: 768px)" srcSet={ASSETS.fonzmei} />
             <motion.img
               src={ASSETS.fonzmei}
+              loading="lazy"
               alt=""
               className="reviews-fon"
             />
@@ -138,9 +141,9 @@ export function TestimonialsSection() {
             className="reviews-fon-layer"
             style={
               reduced
-                ? { backgroundImage: `url(${ASSETS.fonzmeimob})` }
+                ? { backgroundImage: mobileBackground }
                 : {
-                    backgroundImage: `url(${ASSETS.fonzmeimob})`,
+                    backgroundImage: mobileBackground,
                     scale: photoScale,
                   }
             }
@@ -151,9 +154,9 @@ export function TestimonialsSection() {
             className="reviews-fon-layer"
             style={
               reduced
-                ? { backgroundImage: `url(${ASSETS.fonzmeimob})` }
+                ? { backgroundImage: mobileBackground }
                 : {
-                    backgroundImage: `url(${ASSETS.fonzmeimob})`,
+                    backgroundImage: mobileBackground,
                     scale: photoScale,
                   }
             }
