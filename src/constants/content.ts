@@ -410,7 +410,5 @@ export const GALLERY_SECOND = [
 
 export const OFFER = {
   title: "Публичная оферта",
-  description:
-    "Договор на оказание услуг по нанесению татуировки и на предоставление рабочего места (коворкинг).",
   pdfPath: "/documents/euphoria-offer-2026-12-02.pdf",
 } as const;

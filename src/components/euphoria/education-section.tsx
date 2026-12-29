@@ -5,6 +5,7 @@ import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } f
 import { EDUCATION } from "@/constants/content";
 import { EducationCircles } from "@/components/euphoria/education/education-circles";
 import { EducationStage } from "@/components/euphoria/education/education-stage";
+import { EuphoriaOffer } from "@/components/euphoria/offer-section";
 import { CertificateCta } from "@/components/euphoria/education/certificate-cta";
 import { Reveal } from "@/components/euphoria/education/reveal";
 import { StudentReviews } from "@/components/euphoria/education/student-reviews";
@@ -127,6 +128,7 @@ export function EducationSection() {
 
         <StudentReviews />
         <CertificateCta />
+        <EuphoriaOffer />
       </div>
     </section>
   );

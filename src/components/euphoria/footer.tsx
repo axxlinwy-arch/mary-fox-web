@@ -67,7 +67,7 @@ export function EuphoriaFooter() {
               <div className="space-y-3 text-sm leading-5 text-[#F1ECE5]">
                 <p>{CONTACT.legalEntity}</p>
                 <p>УНП {CONTACT.unp}</p>
-                <a href="/offer" className="block transition-colors duration-300 hover:text-accent">
+                <a href="/#offer" className="block transition-colors duration-300 hover:text-accent">
                   Публичная оферта
                 </a>
               </div>

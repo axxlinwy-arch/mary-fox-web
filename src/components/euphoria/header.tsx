@@ -45,7 +45,7 @@ export function EuphoriaHeader() {
             Контакты
           </a>
           <a
-            href="/offer"
+            href="/#offer"
             className="btn-cta inline-flex items-center rounded-full px-5 py-2 text-sm font-semibold tracking-[0.04em]"
           >
             Оферта
@@ -90,7 +90,7 @@ export function EuphoriaHeader() {
             Контакты
           </a>
           <a
-            href="/offer"
+            href="/#offer"
             onClick={() => setMobileOpen(false)}
             className="btn-cta inline-flex items-center rounded-full px-5 py-2 text-sm font-semibold tracking-[0.04em]"
           >
