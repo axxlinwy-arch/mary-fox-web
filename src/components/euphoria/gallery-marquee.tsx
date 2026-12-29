@@ -114,6 +114,7 @@ function GalleryCard({
         alt={alt}
         width={width}
         height={height}
+        fetchPriority="low"
         loading="lazy"
         draggable={false}
         unoptimized
@@ -271,7 +272,7 @@ function MarqueeRow({
       className="relative flex w-max cursor-grab gap-4 active:cursor-grabbing md:gap-6"
       style={{
         x,
-        willChange: isDragging ? "transform" : "auto",
+        willChange: isDragging || inView ? "transform" : "auto",
         touchAction: "pan-x",
       }}
       drag="x"

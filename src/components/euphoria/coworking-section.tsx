@@ -1,11 +1,12 @@
 "use client";
 
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import {
   AnimatePresence,
   motion,
   useInView,
-  useReducedMotion,
   useScroll,
   useTransform,
   type MotionValue,
@@ -44,7 +45,7 @@ const archHeights = ["lg:h-[26.25rem]", "lg:h-[31.25rem]", "lg:h-[28.125rem]"] a
 const archShift = ["", "lg:-translate-y-[1.875rem]", ""] as const;
 
 export function CoworkingSection() {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const gorgonRef = useRef<HTMLImageElement>(null);
   const lineRef = useRef<HTMLDivElement>(null);
@@ -548,6 +549,8 @@ function ArchPhoto({
           transition={{ duration: reduced ? 0 : 0.9, ease: "easeOut", delay: reduced ? 0 : delay }}
         >
         <motion.img
+          loading={stripInView ? "eager" : "lazy"}
+          decoding="async"
           src={src}
           alt={alt}
           className="h-full w-full object-cover"

@@ -1,15 +1,17 @@
 "use client";
 
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+
 import { useRef } from "react";
 import { FileBadge } from "lucide-react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { CtaButton } from "@/components/euphoria/cta-button";
 import { Reveal } from "@/components/euphoria/education/reveal";
 import { EDUCATION } from "@/constants/content";
 import { ASSETS, CONTACT } from "@/constants/site";
 
 export function CertificateCta() {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotion();
   const figureRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: figureRef,

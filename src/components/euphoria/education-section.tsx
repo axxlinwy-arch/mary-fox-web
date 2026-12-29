@@ -1,7 +1,9 @@
 "use client";
 
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+
 import { useCallback, useMemo, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { EDUCATION } from "@/constants/content";
 import { EducationCircles } from "@/components/euphoria/education/education-circles";
 import { EducationStage } from "@/components/euphoria/education/education-stage";
@@ -18,7 +20,7 @@ function rootScale() {
 }
 
 export function EducationSection() {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const [openIds, setOpenIds] = useState<string[]>([]);

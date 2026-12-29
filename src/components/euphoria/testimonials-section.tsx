@@ -1,8 +1,10 @@
 "use client";
 
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type TouchEvent } from "react";
 import { createPortal } from "react-dom";
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { TESTIMONIALS, TESTIMONIALS_INTRO } from "@/constants/content";
 import { ASSETS, CONTACT } from "@/constants/site";
@@ -27,7 +29,7 @@ export function TestimonialsSection() {
   const [index, setIndex] = useState(0);
   const [overflows, setOverflows] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const nearReviews = useInView(sectionRef, { once: true, margin: "1400px 0px" });
   const mobileBackground = nearReviews ? `url(${ASSETS.fonzmeimob})` : undefined;

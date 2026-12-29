@@ -1,8 +1,10 @@
 "use client";
 
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { STUDENT_REVIEWS } from "@/constants/content";
 import { Reveal } from "@/components/euphoria/education/reveal";
@@ -11,7 +13,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export function StudentReviews() {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotion();
   const reviews = STUDENT_REVIEWS.reviews;
   const total = reviews.length;
   const [index, setIndex] = useState(0);

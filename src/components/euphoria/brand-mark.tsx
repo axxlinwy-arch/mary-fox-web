@@ -1,10 +1,11 @@
 "use client";
 
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+
 import { useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import {
   motion,
   useInView,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -301,7 +302,7 @@ export function BrandMark({
   activeIndex: number;
 }) {
   const overlayRef = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotion();
   const entered = useInView(overlayRef, { once: true, margin: "-15% 0px" });
   const [photoFirst, setPhotoFirst] = useState(false);
   const appear = entered && photoFirst;

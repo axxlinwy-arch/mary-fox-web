@@ -337,6 +337,39 @@ function MobilePhotoCarousel() {
   );
 }
 
+// Native lazy loading may fetch all three decorative images on the first screen.
+function HighlightBust({ src, className }: { src: string; className?: string }) {
+  const ref = useRef<HTMLImageElement>(null);
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const image = ref.current;
+    if (!image) return;
+    if (!("IntersectionObserver" in window)) {
+      setNear(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setNear(true);
+      observer.disconnect();
+    }, { rootMargin: "850px 0px" });
+    observer.observe(image);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img ref={ref} alt="" className={className} src={near ? src : undefined} decoding="async" />
+      <noscript>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img alt="" className={className} loading="lazy" src={src} />
+      </noscript>
+    </>
+  );
+}
+
 export function MasterSection() {
   return (
     <section
@@ -455,8 +488,7 @@ export function MasterSection() {
               className="master-highlight group relative flex items-center overflow-visible [-webkit-tap-highlight-color:transparent]"
             >
               <div className={cn("master-bust-frame", bustOnLeft ? "master-bust-frame--left from-left" : "master-bust-frame--right from-right")}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img loading="lazy" src={HIGHLIGHT_BUST[item.id]} alt="" className="master-bust" />
+                <HighlightBust src={HIGHLIGHT_BUST[item.id]} className="master-bust" />
               </div>
               <div
                 className={cn(
@@ -493,8 +525,7 @@ export function MasterSection() {
               </div>
               <div className="mf-bust">
                 <div className="from-right">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img loading="lazy" src={HIGHLIGHT_BUST[item.id]} alt="" />
+                  <HighlightBust src={HIGHLIGHT_BUST[item.id]} />
                 </div>
               </div>
             </a>
